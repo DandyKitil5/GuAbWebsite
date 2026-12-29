@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gurmu Abishe Non-Profit Inc. | Fellowship, Culture & Mutual Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#F2E9D8',
+              300: '#E5D5B8',
+            },
+            tealbrand: {
+              700: '#276157',
+              800: '#1F4E46',
+              900: '#163832',
+            },
+            terracotta: {
+              500: '#D96B43',
+              600: '#C85A32',
+              700: '#A84724',
+            },
+            goldbrand: {
+              400: '#EBB25B',
+              500: '#E09F3E',
+              600: '#C48425',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(31, 78, 70, 0.10)',
+            dropdown: '0 20px 45px -12px rgba(22, 56, 50, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream-100 text-slate-800 font-sans antialiased selection:bg-goldbrand-400 selection:text-tealbrand-900">
+
+  <!-- Top Utility Banner -->
+  <div class="bg-tealbrand-900 text-cream-100 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-goldbrand-500"></span>
+        <span>Non-Political, Non-Profit Association • Established July 2004</span>
+      </p>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openBylawsModal()" class="text-goldbrand-400 hover:text-white underline underline-offset-2 font-medium transition">
+          Bylaws Quick-Reference
+        </button>
+        <span class="text-cream-300/40">|</span>
+        <a href="#contact" class="hover:text-goldbrand-400 transition">Next Gathering: 1st Sat, 5:00 PM</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header with Interactive Dropdowns -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo & Wordmark -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Custom Inline SVG Emblem: Open Hands Cradling Rising Sun -->
+          <div class="w-12 h-12 rounded-2xl bg-cream-100 border border-cream-300 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Sun Rays -->
+              <g stroke-linecap="round" stroke-width="4.5">
+                <line x1="60" y1="12" x2="60" y2="25" stroke="#E09F3E" />
+                <line x1="38" y1="18" x2="44" y2="30" stroke="#E09F3E" />
+                <line x1="82" y1="18" x2="76" y2="30" stroke="#E09F3E" />
+                <line x1="21" y1="33" x2="32" y2="41" stroke="#E09F3E" />
+                <line x1="99" y1="33" x2="88" y2="41" stroke="#E09F3E" />
+                <line x1="49" y1="15" x2="52" y2="26" stroke="#C85A32" stroke-width="3.5" />
+                <line x1="71" y1="15" x2="68" y2="26" stroke="#C85A32" stroke-width="3.5" />
+                <line x1="29" y1="25" x2="38" y2="34" stroke="#C85A32" stroke-width="3.5" />
+                <line x1="91" y1="25" x2="82" y2="34" stroke="#C85A32" stroke-width="3.5" />
+              </g>
+              <!-- Rising Sun Core -->
+              <path d="M36 62C36 48.7452 46.7452 38 60 38C73.2548 38 84 48.7452 84 62C84 71 74 79 60 86C46 79 36 71 36 62Z" fill="#E09F3E" />
+              <!-- Left Hand Outer Shadow (Terracotta) -->
+              <path d="M14 54C11 66 18 88 41 101C48 105 55 106 57 106V95C44 91 31 80 23 64C19 57 16 52 14 54Z" fill="#C85A32" />
+              <!-- Left Hand Inner Palm (Gold) -->
+              <path d="M18 50C21 49 25 57 29 66C32 61 36 60 40 64C45 69 52 77 57 86V97C42 92 27 80 20 63C17 56 16 51 18 50Z" fill="#E09F3E" />
+              <!-- Right Hand Outer Shadow (Terracotta) -->
+              <path d="M106 54C109 66 102 88 79 101C72 105 65 106 63 106V95C76 91 89 80 97 64C101 57 104 52 106 54Z" fill="#C85A32" />
+              <!-- Right Hand Inner Palm (Gold) -->
+              <path d="M102 50C99 49 95 57 91 66C88 61 84 60 80 64C75 69 68 77 63 86V97C78 92 93 80 100 63C103 56 104 51 102 50Z" fill="#E09F3E" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-extrabold text-lg sm:text-xl tracking-tight text-tealbrand-800 leading-none">
+              GURMU ABISHE
+            </span>
+            <span class="block text-[11px] font-semibold tracking-widest uppercase text-terracotta-600 mt-1">
+              Non-Profit Inc.
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation with Interactive Dropdowns -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <a href="#home" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-tealbrand-900 hover:bg-cream-200/70 transition">
+            Home
+          </a>
+          <a href="#about" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-tealbrand-900 hover:bg-cream-200/70 transition">
+            About Us
+          </a>
+
+          <!-- DROPDOWN 1: FOR VISITORS -->
+          <div class="relative nav-dropdown-wrapper" data-dropdown="visitors">
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              onclick="toggleDesktopDropdown('visitors', event)"
+              class="nav-dropdown-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-tealbrand-900 hover:bg-cream-200/70 transition focus:outline-none focus:ring-2 focus:ring-tealbrand-700"
+            >
+              <span>For Visitors</span>
+              <svg class="w-4 h-4 text-terracotta-600 transition-transform duration-200 dropdown-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Visitors Dropdown Panel -->
+            <div
+              id="dropdown-visitors"
+              class="nav-dropdown-menu hidden absolute left-0 mt-2 w-88 sm:w-96 rounded-2xl bg-white border border-cream-200 shadow-dropdown p-3 z-50"
+            >
+              <div class="px-3 py-2 border-b border-cream-200/80 mb-1.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Welcome Guests & Friends</p>
+                <p class="text-xs text-slate-500 mt-0.5">Discover our Oromummaa mission & how to visit</p>
+              </div>
+              <div class="space-y-1">
+                <a href="#about" onclick="closeAllDropdowns()" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-tealbrand-800/10 text-tealbrand-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-tealbrand-800 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">Who We Are & Oromummaa Mission</p>
+                    <p class="text-xs text-slate-500">Non-political cultural & social association founded July 2004</p>
+                  </div>
+                </a>
+
+                <a href="#membership" onclick="selectMembershipTab('visitor'); closeAllDropdowns();" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-terracotta-600/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-terracotta-600 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">How to Join & Membership Path</p>
+                    <p class="text-xs text-slate-500">Associate guest visits, eligibility & joining criteria</p>
+                  </div>
+                </a>
+
+                <a href="#pillars" onclick="closeAllDropdowns()" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-goldbrand-500/15 text-goldbrand-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-goldbrand-500 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">Fellowship & Cultural Programs</p>
+                    <p class="text-xs text-slate-500">Promoting community interests abroad & back home</p>
+                  </div>
+                </a>
+
+                <a href="#contact" onclick="prefillInquiry('visitor'); closeAllDropdowns();" class="flex items-start gap-3 p-2.5 rounded-xl bg-cream-100/80 hover:bg-tealbrand-800 text-tealbrand-900 hover:text-white transition group">
+                  <span class="w-9 h-9 rounded-xl bg-tealbrand-800 text-white flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-goldbrand-500 group-hover:text-tealbrand-900 transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold">Request a Visit / Express Interest</p>
+                    <p class="text-xs opacity-80">Connect with a host for our next gathering</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- DROPDOWN 2: FOR MEMBERS -->
+          <div class="relative nav-dropdown-wrapper" data-dropdown="members">
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              onclick="toggleDesktopDropdown('members', event)"
+              class="nav-dropdown-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-tealbrand-900 hover:bg-cream-200/70 transition focus:outline-none focus:ring-2 focus:ring-tealbrand-700"
+            >
+              <span>For Members</span>
+              <svg class="w-4 h-4 text-tealbrand-800 transition-transform duration-200 dropdown-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Members Dropdown Panel -->
+            <div
+              id="dropdown-members"
+              class="nav-dropdown-menu hidden absolute left-0 mt-2 w-96 rounded-2xl bg-white border border-cream-200 shadow-dropdown p-3 z-50"
+            >
+              <div class="px-3 py-2 border-b border-cream-200/80 mb-1.5 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-tealbrand-800">Member Hub & Governance</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Meetings, dues, hosting & self-help guidelines</p>
+                </div>
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-goldbrand-500/20 text-tealbrand-900">Active</span>
+              </div>
+              <div class="space-y-1">
+                <a href="#membership" onclick="selectMembershipTab('member'); closeAllDropdowns();" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-tealbrand-800/10 text-tealbrand-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-tealbrand-800 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">Meeting Schedule & Hosting Rotation</p>
+                    <p class="text-xs text-slate-500">Bi-monthly 1st Saturday at 5:00 PM • 12-meeting hosting rule</p>
+                  </div>
+                </a>
+
+                <a href="#membership" onclick="selectMembershipTab('member'); closeAllDropdowns();" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-goldbrand-500/15 text-goldbrand-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-goldbrand-500 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">Dues & Senior 65+ Hosting Exemption</p>
+                    <p class="text-xs text-slate-500">$40 bi-monthly ($20/mo) contributions & household voting</p>
+                  </div>
+                </a>
+
+                <a href="#mutual-aid" onclick="closeAllDropdowns()" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-terracotta-600/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-terracotta-600 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">Self-Help & Mutual Aid Benefits</p>
+                    <p class="text-xs text-slate-500">Marriage, birth, graduation, bereavement & sickness support</p>
+                  </div>
+                </a>
+
+                <a href="#governance" onclick="closeAllDropdowns()" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-100 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-tealbrand-800/10 text-tealbrand-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-tealbrand-800 group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-tealbrand-900">Governance & Executive Committee</p>
+                    <p class="text-xs text-slate-500">2-year elected officers, transparency & 2/3 voting rules</p>
+                  </div>
+                </a>
+                <div class="border-t border-cream-200 my-1"></div>
+                <button type="button" onclick="openTreasurerModal(); closeAllDropdowns();" class="w-full text-left flex items-start gap-3 p-2.5 rounded-xl bg-terracotta-600/10 hover:bg-terracotta-600 text-terracotta-700 hover:text-white transition group">
+                  <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-white flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-white group-hover:text-terracotta-600 transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold">Treasurer Access: Dues Table</p>
+                    <p class="text-xs opacity-80">Password-protected editable ledger</p>
+                  </div>
+                </button>
+
+                <button type="button" onclick="openBylawsModal(); closeAllDropdowns();" class="w-full text-left flex items-start gap-3 p-2.5 rounded-xl bg-tealbrand-800 text-white hover:bg-tealbrand-900 transition group">
+                  <span class="w-9 h-9 rounded-xl bg-goldbrand-500 text-tealbrand-900 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold">Open Bylaws Quick-Reference Portal</p>
+                    <p class="text-xs text-cream-200">Full articles summary & self-help request guide</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#mutual-aid" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-tealbrand-900 hover:bg-cream-200/70 transition">
+            Mutual Aid
+          </a>
+          <a href="#contact" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-tealbrand-900 hover:bg-cream-200/70 transition">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Header Right CTA Buttons -->
+        <div class="hidden lg:flex items-center gap-3">
+          <button type="button" onclick="openBylawsModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-tealbrand-800 border border-tealbrand-800/30 hover:bg-tealbrand-800/5 transition">
+            Member Bylaws
+          </button>
+          <a href="#contact" onclick="prefillInquiry('visitor')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta-600 text-white hover:bg-terracotta-700 shadow-sm transition">
+            Visit Us
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-xl text-tealbrand-900 hover:bg-cream-200 focus:outline-none focus:ring-2 focus:ring-tealbrand-800"
+        >
+          <span class="sr-only">Open main menu</span>
+          <svg id="mobile-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobile-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer with Accordion Dropdowns -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream-50 border-t border-cream-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-tealbrand-900 hover:bg-cream-200/70">Home</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-tealbrand-900 hover:bg-cream-200/70">About Us</a>
+
+      <!-- Mobile Accordion 1: For Visitors -->
+      <div class="rounded-2xl border border-cream-200 bg-white overflow-hidden">
+        <button
+          type="button"
+          onclick="toggleMobileAccordion('mob-visitors')"
+          class="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-tealbrand-900"
+        >
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-terracotta-600"></span>
+            For Visitors
+          </span>
+          <svg id="chevron-mob-visitors" class="w-5 h-5 text-terracotta-600 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="mob-visitors" class="hidden px-4 pb-3 pt-1 space-y-2 border-t border-cream-100 bg-cream-50/60">
+          <a href="#about" onclick="closeMobileMenu()" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-terracotta-600">• Who We Are & Oromummaa Mission</a>
+          <a href="#membership" onclick="selectMembershipTab('visitor'); closeMobileMenu();" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-terracotta-600">• How to Join & Membership Path</a>
+          <a href="#pillars" onclick="closeMobileMenu()" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-terracotta-600">• Fellowship & Cultural Programs</a>
+          <a href="#contact" onclick="prefillInquiry('visitor'); closeMobileMenu();" class="block py-1.5 text-sm font-semibold text-terracotta-600">• Request a Visit / Express Interest →</a>
+        </div>
+      </div>
+
+      <!-- Mobile Accordion 2: For Members -->
+      <div class="rounded-2xl border border-cream-200 bg-white overflow-hidden">
+        <button
+          type="button"
+          onclick="toggleMobileAccordion('mob-members')"
+          class="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-tealbrand-900"
+        >
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-tealbrand-800"></span>
+            For Members
+          </span>
+          <svg id="chevron-mob-members" class="w-5 h-5 text-tealbrand-800 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="mob-members" class="hidden px-4 pb-3 pt-1 space-y-2 border-t border-cream-100 bg-cream-50/60">
+          <a href="#membership" onclick="selectMembershipTab('member'); closeMobileMenu();" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-tealbrand-800">• Bi-Monthly Meeting & Hosting Rotation</a>
+          <a href="#membership" onclick="selectMembershipTab('member'); closeMobileMenu();" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-tealbrand-800">• Dues & Senior 65+ Exemption</a>
+          <a href="#mutual-aid" onclick="closeMobileMenu()" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-tealbrand-800">• Self-Help & Mutual Aid Benefits</a>
+          <a href="#governance" onclick="closeMobileMenu()" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-tealbrand-800">• Governance & Executive Committee</a>
+          <button type="button" onclick="openBylawsModal(); closeMobileMenu();" class="block py-1.5 text-sm font-semibold text-tealbrand-800">• Open Bylaws Quick-Reference →</button>
+          <button type="button" onclick="openTreasurerModal(); closeMobileMenu();" class="block py-1.5 text-sm font-semibold text-terracotta-600">• &#128274; Treasurer Access: Dues Table →</button>
+        </div>
+      </div>
+
+      <a href="#mutual-aid" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-tealbrand-900 hover:bg-cream-200/70">Mutual Aid</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-tealbrand-900 hover:bg-cream-200/70">Contact</a>
+
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <button type="button" onclick="openBylawsModal(); closeMobileMenu();" class="py-3 px-4 rounded-xl text-sm font-semibold border border-tealbrand-800 text-tealbrand-800 text-center">
+          Bylaws Portal
+        </button>
+        <a href="#contact" onclick="prefillInquiry('visitor'); closeMobileMenu();" class="py-3 px-4 rounded-xl text-sm font-semibold bg-terracotta-600 text-white text-center">
+          Request a Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+    <!-- Subtle Warm Background Accents -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-goldbrand-400/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-terracotta-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cream-300 shadow-sm text-xs sm:text-sm font-semibold text-tealbrand-800">
+            <span class="w-2 h-2 rounded-full bg-terracotta-600"></span>
+            <span>Serving Our Community Since July 2004</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-tealbrand-900 leading-[1.12] tracking-tight">
+            Rooted in <span class="text-terracotta-600">Oromummaa</span>. United in Fellowship &amp; Mutual Care.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Gurmu Abishe Non-Profit Inc. is a non-political social and cultural association dedicated to fostering friendship, goodwill, and dependable support in good times and hard times—both abroad and back home.
+          </p>
+
+          <!-- Dual CTA Buttons + Quick Role Switcher -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#membership" onclick="selectMembershipTab('visitor')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm sm:text-base shadow-soft transition">
+              <span>Explore Visitor Guide</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <button type="button" onclick="openBylawsModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white font-semibold text-sm sm:text-base shadow-soft transition">
+              <span>Member Resources &amp; Bylaws</span>
+            </button>
+          </div>
+
+          <!-- Key Organization Highlights Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-300/80 max-w-xl">
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-tealbrand-800">2004</p>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium">Founded July 24</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-terracotta-600">100%</p>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium">Dues to Mutual Fund</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-goldbrand-600">Bi-Monthly</p>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium">1st Sat • 5:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Card: Emblem + Interactive Quick Access -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl border border-cream-200 p-6 sm:p-8 shadow-soft relative">
+            <div class="flex flex-col items-center text-center pb-6 border-b border-cream-200">
+              <!-- Large Emblem Showcase -->
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-cream-100 border border-cream-300 p-3 mb-4 shadow-inner">
+                <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Gurmu Abishe Emblem">
+                  <g stroke-linecap="round" stroke-width="4.5">
+                    <line x1="60" y1="12" x2="60" y2="25" stroke="#E09F3E" />
+                    <line x1="38" y1="18" x2="44" y2="30" stroke="#E09F3E" />
+                    <line x1="82" y1="18" x2="76" y2="30" stroke="#E09F3E" />
+                    <line x1="21" y1="33" x2="32" y2="41" stroke="#E09F3E" />
+                    <line x1="99" y1="33" x2="88" y2="41" stroke="#E09F3E" />
+                    <line x1="49" y1="15" x2="52" y2="26" stroke="#C85A32" stroke-width="3.5" />
+                    <line x1="71" y1="15" x2="68" y2="26" stroke="#C85A32" stroke-width="3.5" />
+                    <line x1="29" y1="25" x2="38" y2="34" stroke="#C85A32" stroke-width="3.5" />
+                    <line x1="91" y1="25" x2="82" y2="34" stroke="#C85A32" stroke-width="3.5" />
+                  </g>
+                  <path d="M36 62C36 48.7452 46.7452 38 60 38C73.2548 38 84 48.7452 84 62C84 71 74 79 60 86C46 79 36 71 36 62Z" fill="#E09F3E" />
+                  <path d="M14 54C11 66 18 88 41 101C48 105 55 106 57 106V95C44 91 31 80 23 64C19 57 16 52 14 54Z" fill="#C85A32" />
+                  <path d="M18 50C21 49 25 57 29 66C32 61 36 60 40 64C45 69 52 77 57 86V97C42 92 27 80 20 63C17 56 16 51 18 50Z" fill="#E09F3E" />
+                  <path d="M106 54C109 66 102 88 79 101C72 105 65 106 63 106V95C76 91 89 80 97 64C101 57 104 52 106 54Z" fill="#C85A32" />
+                  <path d="M102 50C99 49 95 57 91 66C88 61 84 60 80 64C75 69 68 77 63 86V97C78 92 93 80 100 63C103 56 104 51 102 50Z" fill="#E09F3E" />
+                </svg>
+              </div>
+              <h2 class="font-display font-extrabold text-xl text-tealbrand-900">GURMU ABISHE</h2>
+              <p class="text-xs font-bold tracking-widest uppercase text-terracotta-600 mt-0.5">Non-Profit Inc.</p>
+              <p class="text-sm text-slate-500 mt-2">Choose your pathway below for tailored resources</p>
+            </div>
+
+            <!-- Interactive Pathway Quick Links -->
+            <div class="pt-5 space-y-3">
+              <a href="#membership" onclick="selectMembershipTab('visitor')" class="flex items-center justify-between p-4 rounded-2xl bg-cream-100 hover:bg-terracotta-600 text-tealbrand-900 hover:text-white border border-cream-300 transition group">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600 group-hover:text-goldbrand-400">New to Gurmu Abishe?</span>
+                  <p class="font-display font-bold text-base">Visitor &amp; Guest Orientation</p>
+                </div>
+                <span class="w-9 h-9 rounded-xl bg-white text-terracotta-600 flex items-center justify-center font-bold shadow-sm">→</span>
+              </a>
+
+              <a href="#membership" onclick="selectMembershipTab('member')" class="flex items-center justify-between p-4 rounded-2xl bg-cream-100 hover:bg-tealbrand-800 text-tealbrand-900 hover:text-white border border-cream-300 transition group">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tealbrand-800 group-hover:text-goldbrand-400">Current Households</span>
+                  <p class="font-display font-bold text-base">Dues, Hosting &amp; Member Rules</p>
+                </div>
+                <span class="w-9 h-9 rounded-xl bg-white text-tealbrand-800 flex items-center justify-center font-bold shadow-sm">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE PILLARS SECTION -->
+  <section id="pillars" class="py-16 sm:py-20 bg-cream-50 border-y border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Article III • Our Objectives</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-tealbrand-900 mt-2">
+          Three Pillars of Gurmu Abishe
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Guided by our founding constitution, every gathering and contribution strengthens our bonds across generations.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Pillar 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-tealbrand-800 text-white flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Fellowship &amp; Goodwill</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Creating a warm, welcoming environment of lasting friendship, mutual respect, and solidarity among members and associate guests at every bi-monthly gathering.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta-600 text-white flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Mutual Care in Good &amp; Bad Times</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Standing together as one family—celebrating marriages, births, and university graduations, while providing financial, meal, and shift support during bereavement or prolonged illness.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-goldbrand-500 text-tealbrand-900 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Oromummaa Abroad &amp; Back Home</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Promoting the heritage, unity, and values of Oromummaa among members, welcoming Oromos and friends of Oromos who share these cultural ideals.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Our Heritage • Est. July 24, 2004</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-tealbrand-900">
+            More Than Two Decades of Community Solidarity
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            Founded in July 2004, <strong>Gurmu Abishe Non-Profit Inc.</strong> was created as a non-political, member-driven association where households come together in friendship, cultural pride, and shared accountability.
+          </p>
+          <p class="text-slate-600 leading-relaxed">
+            Unlike informal social clubs, our organization operates on clear, transparent bylaws refined over two decades—ensuring that 100% of collected member dues go directly into the Gurmu Abishe coffers to sustain our community and self-help programs.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white border border-cream-200">
+              <p class="font-display font-bold text-tealbrand-800 text-base">Non-Political &amp; Inclusive</p>
+              <p class="text-xs text-slate-500 mt-1">Open to Oromos and friends of Oromos who honor our shared values.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-cream-200">
+              <p class="font-display font-bold text-tealbrand-800 text-base">Full Financial Disclosure</p>
+              <p class="text-xs text-slate-500 mt-1">Every member has the right to full disclosure and semi-annual audit reports.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Governance & Executive Committee Card -->
+        <div id="governance" class="lg:col-span-6">
+          <div class="bg-tealbrand-900 text-cream-100 rounded-3xl p-7 sm:p-9 shadow-soft">
+            <div class="flex items-center justify-between border-b border-tealbrand-700 pb-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-goldbrand-400">Article VII • Leadership</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Executive Committee</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-tealbrand-800 border border-tealbrand-700 text-xs font-semibold text-goldbrand-400">
+                2-Year Elected Terms
+              </span>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-goldbrand-500/20 text-goldbrand-400 font-bold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p class="font-semibold text-white">Executive Director (Chairperson)</p>
+                  <p class="text-cream-200/80 text-xs">Chairs meetings, leads the floor, and oversees implementation of member-approved programs and projects.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-goldbrand-500/20 text-goldbrand-400 font-bold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p class="font-semibold text-white">Secretary &amp; Historian</p>
+                  <p class="text-cream-200/80 text-xs">Maintains official meeting minutes, reports, member communications, and organizational history.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-goldbrand-500/20 text-goldbrand-400 font-bold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <p class="font-semibold text-white">Treasurer</p>
+                  <p class="text-cream-200/80 text-xs">Serves as repository of Gurmu Abishe funds, maintains financial records, and collects member dues.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-goldbrand-500/20 text-goldbrand-400 font-bold flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <p class="font-semibold text-white">Auditor &amp; Executive Member</p>
+                  <p class="text-cream-200/80 text-xs">Auditor reviews finances every 6 months; Executive Member supports assigned committee initiatives.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MEMBERSHIP & VISITOR PATHWAYS SECTION -->
+  <section id="membership" class="py-16 sm:py-24 bg-cream-50 border-y border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Articles IV, V &amp; VI</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-tealbrand-900 mt-1">
+            Community &amp; Membership Pathways
+          </h2>
+        </div>
+
+        <!-- Interactive Switcher Tabs -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-cream-200/80 border border-cream-300 self-start">
+          <button
+            id="tab-btn-visitor"
+            type="button"
+            onclick="selectMembershipTab('visitor')"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold transition bg-terracotta-600 text-white shadow-sm"
+          >
+            For Visitors &amp; Guests
+          </button>
+          <button
+            id="tab-btn-member"
+            type="button"
+            onclick="selectMembershipTab('member')"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold transition text-tealbrand-900 hover:bg-white/60"
+          >
+            For Voting Members
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 1: FOR VISITORS & NEW APPLICANTS -->
+      <div id="panel-visitor" class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta-600/10 text-terracotta-600 text-xs font-bold mb-4">Step 1 • First Visit</span>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Attend as an Associate Guest</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Any voting member may invite a guest who believes in Gurmu Abishe's objectives after notifying the meeting host. Associate guests experience our fellowship firsthand before applying.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft">
+          <span class="inline-block px-3 py-1 rounded-full bg-goldbrand-500/20 text-tealbrand-900 text-xs font-bold mb-4">Step 2 • Membership Welcome</span>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Simple, Welcoming Admission</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Open to Oromos and friends of Oromos who honor our values. Once membership criteria are met and the President confirms no opposition from members, you are welcomed in.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-tealbrand-800/10 text-tealbrand-800 text-xs font-bold mb-4">Step 3 • Onboarding</span>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Contributions &amp; Hosting</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              New members begin regular dues at the meeting following their first visit, and join the hosting rotation after attending <strong>12 meetings</strong>. Financial hardship waivers are available when needed.
+            </p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('visitor')" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-terracotta-600 hover:text-terracotta-700">
+            <span>Request an Invitation to Visit</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: FOR VOTING MEMBERS -->
+      <div id="panel-member" class="hidden grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft">
+          <span class="inline-block px-3 py-1 rounded-full bg-tealbrand-800/10 text-tealbrand-800 text-xs font-bold mb-4">Household Governance</span>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">One Vote Per Household</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Each household (husband and wife) holds one voting membership unless separate memberships are maintained. Members present at a meeting constitute a simple majority, with 2/3 majority required for bylaws amendments.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft">
+          <span class="inline-block px-3 py-1 rounded-full bg-goldbrand-500/20 text-tealbrand-900 text-xs font-bold mb-4">Dues &amp; Senior Exemption</span>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">$40 Bi-Monthly ($20/Month)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Dues are collected at our bi-monthly gatherings and deposited 100% into Gurmu Abishe's coffers. Senior households (both spouses age 65+) may opt out of hosting duties while continuing regular dues.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-soft">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta-600/10 text-terracotta-600 text-xs font-bold mb-4">Gatherings &amp; Hosting</span>
+          <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">1st Saturday at 5:00 PM</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Regular gatherings take place every two months on the first Saturday at 5:00 PM (maximum 2-week host postponement). The host announces exact location and time two weeks in advance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELF-HELP & MUTUAL AID SECTION -->
+  <section id="mutual-aid" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Article IX • Self-Help Charter</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-tealbrand-900 mt-2">
+          Standing Together in Good Times &amp; Hard Times
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Our bylaws establish clear, dignified financial and practical support for member households during life's biggest milestones and most difficult trials.
+        </p>
+
+        <!-- Filter Buttons -->
+        <div class="inline-flex flex-wrap justify-center gap-2 mt-6">
+          <button type="button" onclick="filterAid('all')" id="aid-filter-all" class="aid-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-tealbrand-800 text-white transition">
+            All Support Programs
+          </button>
+          <button type="button" onclick="filterAid('good')" id="aid-filter-good" class="aid-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-tealbrand-900 border border-cream-300 hover:bg-cream-200/60 transition">
+            Good Times (Celebrations)
+          </button>
+          <button type="button" onclick="filterAid('bad')" id="aid-filter-bad" class="aid-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-tealbrand-900 border border-cream-300 hover:bg-cream-200/60 transition">
+            Hard Times (Care &amp; Relief)
+          </button>
+        </div>
+      </div>
+
+      <div id="aid-cards-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Marriage -->
+        <div data-category="good" class="aid-card bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-goldbrand-500/20 text-tealbrand-900 text-xs font-bold">Good Times • Art. 9.1.1</span>
+              <span class="font-display font-extrabold text-2xl text-tealbrand-800">$300</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Marriage Celebration</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Provided from the organization's account when a member or immediate family member (husband, wife, son, or daughter) celebrates marriage.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Paid directly from Gurmu Abishe fund</p>
+        </div>
+
+        <!-- Card 2: Birth -->
+        <div data-category="good" class="aid-card bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-goldbrand-500/20 text-tealbrand-900 text-xs font-bold">Good Times • Art. 9.1.2</span>
+              <span class="font-display font-extrabold text-2xl text-tealbrand-800">$100</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Newborn Welcome</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Congratulatory gift from the organization's account when a member household (husband and wife) welcomes a new baby into the community.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Paid directly from Gurmu Abishe fund</p>
+        </div>
+
+        <!-- Card 3: Graduation -->
+        <div data-category="good" class="aid-card bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-goldbrand-500/20 text-tealbrand-900 text-xs font-bold">Good Times • Art. 9.1.3</span>
+              <span class="font-display font-extrabold text-2xl text-tealbrand-800">$100</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">College / University Graduation</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Celebrating higher education milestones with a $100 recognition grant from Gurmu Abishe's account upon college or university graduation.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Paid directly from Gurmu Abishe fund</p>
+        </div>
+
+        <!-- Card 4: Bereavement Financial Support -->
+        <div data-category="bad" class="aid-card bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-terracotta-600/15 text-terracotta-700 text-xs font-bold">Hard Times • Art. 9.2.1</span>
+              <span class="font-display font-extrabold text-xl text-terracotta-600">$1,500–$3,000</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Bereavement Financial Relief</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>$3,000</strong> upon the passing of a member (husband or wife), or <strong>$1,500</strong> for an immediate family member living at home—plus a minimum $200 member-wide solidarity contribution.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Combined fund &amp; member solidarity</p>
+        </div>
+
+        <!-- Card 5: Bereavement Practical Shift & Meal Support -->
+        <div data-category="bad" class="aid-card bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-terracotta-600/15 text-terracotta-700 text-xs font-bold">Hard Times • Art. 9.2.2</span>
+              <span class="font-display font-extrabold text-lg text-terracotta-600">24/7 Care</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Shift &amp; Meal Support System</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              In the event of a death in a member household, the Executive Committee assigns two members per shift to offer emotional and practical support and coordinates lunch and dinner until burial.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Coordinated by Executive Committee</p>
+        </div>
+
+        <!-- Card 6: Extended Hospitalization / Sickness -->
+        <div data-category="bad" class="aid-card bg-white rounded-3xl p-7 border border-cream-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-terracotta-600/15 text-terracotta-700 text-xs font-bold">Hard Times • Art. 9.2.3</span>
+              <span class="font-display font-extrabold text-2xl text-terracotta-600">$1,500</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Extended Hospitalization Relief</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              If a member (husband or wife) experiences serious illness resulting in hospitalization for more than three months and loss of employment, $1,500 is provided from the organization's account.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Paid directly from Gurmu Abishe fund</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED / CONTACT & GROUP COMMUNICATION SECTION -->
+  <section id="contact" class="py-16 sm:py-24 bg-cream-50 border-t border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Article VIII • Stay Connected</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-tealbrand-900">
+            Connect With Gurmu Abishe
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Between our bi-monthly gatherings, members stay connected through our official group email network—sharing community updates, cultural announcements, and mutual support notices.
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-5 rounded-2xl bg-white border border-cream-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-tealbrand-800">Bi-Monthly Gatherings</p>
+              <p class="font-display font-bold text-lg text-tealbrand-900 mt-1">First Saturday • 5:00 PM</p>
+              <p class="text-xs text-slate-500 mt-1">Hosted by member households; exact location announced 2 weeks prior.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-cream-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Visitor Policy</p>
+              <p class="font-display font-bold text-lg text-tealbrand-900 mt-1">Guests Welcome With Host Notice</p>
+              <p class="text-xs text-slate-500 mt-1">Use the form to introduce yourself and get connected with an upcoming host.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl border border-cream-200 p-7 sm:p-9 shadow-soft">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-tealbrand-900 mb-1">
+              Visitor &amp; Member Inquiry Form
+            </h3>
+            <p class="text-sm text-slate-500 mb-6">
+              Select whether you are a prospective visitor or an active member submitting a notice.
+            </p>
+
+            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inquiry-role" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">I am a...</label>
+                  <select id="inquiry-role" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium text-tealbrand-900 focus:outline-none focus:ring-2 focus:ring-tealbrand-800">
+                    <option value="visitor">Prospective Visitor / Guest</option>
+                    <option value="membership">Membership Applicant</option>
+                    <option value="member-aid">Current Member (Self-Help / Milestone Notice)</option>
+                    <option value="member-general">Current Member (General / Hosting Inquiry)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inquiry-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
+                  <input id="inquiry-name" type="text" required placeholder="e.g., Abdi Bekele" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inquiry-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+                  <input id="inquiry-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800" />
+                </div>
+
+                <div>
+                  <label for="inquiry-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone Number (Optional)</label>
+                  <input id="inquiry-phone" type="tel" placeholder="(555) 234-5678" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiry-message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message or Details</label>
+                <textarea id="inquiry-message" rows="4" required placeholder="Tell us a bit about yourself, your interest in visiting, or your member update..." class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white font-semibold text-sm shadow-soft transition">
+                Send Message to Executive Committee
+              </button>
+
+              <!-- Confirmation Banner (replaces alert) -->
+              <div id="inquiry-feedback" class="hidden p-4 rounded-2xl bg-tealbrand-800/10 border border-tealbrand-800/20 text-tealbrand-900 text-sm font-medium">
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-tealbrand-900 text-cream-200 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-tealbrand-700/60">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cream-100 p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M36 62C36 48.7452 46.7452 38 60 38C73.2548 38 84 48.7452 84 62C84 71 74 79 60 86C46 79 36 71 36 62Z" fill="#E09F3E" />
+                <path d="M14 54C11 66 18 88 41 101C48 105 55 106 57 106V95C44 91 31 80 23 64C19 57 16 52 14 54Z" fill="#C85A32" />
+                <path d="M106 54C109 66 102 88 79 101C72 105 65 106 63 106V95C76 91 89 80 97 64C101 57 104 52 106 54Z" fill="#C85A32" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-lg text-white block leading-none">GURMU ABISHE</span>
+              <span class="text-[11px] uppercase tracking-widest text-goldbrand-400 font-semibold">Non-Profit Inc.</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/80 max-w-md leading-relaxed">
+            A non-political, nonprofit association established July 2004 to foster fellowship, mutual aid, and the spirit of Oromummaa among members abroad and back home.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">For Visitors</h4>
+          <ul class="space-y-2 text-sm text-cream-200/80">
+            <li><a href="#about" class="hover:text-goldbrand-400 transition">Our Mission &amp; History</a></li>
+            <li><a href="#membership" onclick="selectMembershipTab('visitor')" class="hover:text-goldbrand-400 transition">How to Join</a></li>
+            <li><a href="#contact" onclick="prefillInquiry('visitor')" class="hover:text-goldbrand-400 transition">Request a Guest Visit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">For Members</h4>
+          <ul class="space-y-2 text-sm text-cream-200/80">
+            <li><a href="#membership" onclick="selectMembershipTab('member')" class="hover:text-goldbrand-400 transition">Dues &amp; Hosting Schedule</a></li>
+            <li><a href="#mutual-aid" class="hover:text-goldbrand-400 transition">Self-Help Benefits</a></li>
+            <li><button type="button" onclick="openBylawsModal()" class="hover:text-goldbrand-400 transition">Bylaws Quick-Reference</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/70">
+        <p>© 2004–2026 Gurmu Abishe Non-Profit Inc. All rights reserved.</p>
+        <p>Constitution Adopted July 24, 2004 • Amended through July 26, 2025</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BYLAWS QUICK-REFERENCE MODAL -->
+  <div id="bylaws-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-tealbrand-900/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bylaws-modal-title">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-cream-200 overflow-hidden">
+      <div class="px-6 py-5 bg-tealbrand-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldbrand-400">Member Reference Portal</span>
+          <h3 id="bylaws-modal-title" class="font-display font-bold text-xl">Gurmu Abishe Bylaws Summary</h3>
+        </div>
+        <button type="button" onclick="closeBylawsModal()" class="p-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-700 text-white transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+          <p class="font-bold text-tealbrand-900">Articles I–III: Identity &amp; Purpose</p>
+          <p class="mt-1">Established July 2004 as a non-political, nonprofit association to build fellowship, mutual care in good and bad times, and promote Oromummaa abroad and back home.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+          <p class="font-bold text-tealbrand-900">Article IV: Membership &amp; Onboarding</p>
+          <p class="mt-1">Open to Oromos and friends of Oromos honoring our values. One voting member per household. New members join upon meeting criteria with no member opposition, start regular contributions on the next meeting after their first visit, and enter the hosting rotation after 12 meetings.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+          <p class="font-bold text-tealbrand-900">Articles V–VI: Dues, Attendance &amp; Meetings</p>
+          <p class="mt-1">Dues are $40 bi-monthly ($20/month equivalent), deposited 100% into Gurmu Abishe's coffers. Gatherings occur every two months on the first Saturday at 5:00 PM (max 2-week postponement). Seniors (both spouses 65+) may opt out of hosting while continuing dues. If a member misses 4 consecutive meetings/dues unreported, the committee follows up; paying back dues and hosting on turn preserves good standing.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+          <p class="font-bold text-tealbrand-900">Articles VII–X: Officers, Self-Help &amp; Amendments</p>
+          <p class="mt-1">Executive Committee (Executive Director, Secretary, Treasurer, Auditor, Member) serves 2-year terms. Self-help grants cover Marriage ($300), Birth ($100), University Graduation ($100), Bereavement ($1,500 family / $3,000 member + $200 member solidarity + meal/shift schedule), and Extended Hospitalization/Job Loss over 3 months ($1,500). Amendments and dissolution require a 2/3 majority vote.</p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-cream-50 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+        <a href="#contact" onclick="prefillInquiry('member-aid'); closeBylawsModal();" class="text-sm font-bold text-terracotta-600 hover:underline">
+          Submit a Milestone or Self-Help Notice →
+        </a>
+        <button type="button" onclick="closeBylawsModal()" class="px-5 py-2.5 rounded-xl bg-tealbrand-800 text-white text-sm font-semibold hover:bg-tealbrand-900 transition">
+          Done Reading
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREASURER ACCESS & EDITABLE MULTI-PERIOD DUES LEDGER -->
+  <div id="treasurer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-tealbrand-900/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="treasurer-modal-title">
+    <div class="bg-white rounded-3xl max-w-[96vw] w-full max-h-[92vh] flex flex-col shadow-2xl border border-cream-200 overflow-hidden">
+      <div class="px-6 py-4 bg-tealbrand-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldbrand-400">Restricted Access</span>
+          <h3 id="treasurer-modal-title" class="font-display font-bold text-lg sm:text-xl">Treasurer Portal — Gurmu Abishe Dues Ledger</h3>
+        </div>
+        <button type="button" onclick="closeTreasurerModal()" class="p-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-700 text-white transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Password Gate -->
+      <div id="treasurer-login-view" class="p-8 max-w-md mx-auto w-full text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-terracotta-600/10 text-terracotta-600 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-lg text-tealbrand-900">Enter Treasurer Password</h4>
+          <p class="text-xs text-slate-500 mt-1">Click "Save Changes" to store edits in this browser. Export CSV anytime for backups.</p>
+        </div>
+        <form onsubmit="unlockTreasurerPortal(event)" class="space-y-3 text-left">
+          <input id="treasurer-password-input" type="password" required placeholder="Enter password" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800" />
+          <p id="treasurer-error" class="hidden text-xs font-semibold text-red-600">Incorrect password. Please try again.</p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white font-semibold text-sm transition">
+            Unlock Dues Ledger
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Editable Ledger -->
+      <div id="treasurer-dashboard-view" class="hidden flex-col flex-1 overflow-hidden">
+        <div class="px-5 py-3 bg-cream-50 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+          <div id="ledger-summary-strip" class="flex flex-wrap items-center gap-4 text-xs sm:text-sm"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="addLedgerMember()" class="px-3.5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition">+ Add Member</button>
+            <button type="button" onclick="addLedgerQuarter()" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition">+ Add Quarter</button>
+            <button type="button" id="remove-quarter-btn" onclick="handleRemoveQuarterClick()" class="px-3.5 py-2 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 text-xs font-bold transition">- Remove Quarter</button>
+            <button type="button" id="ledger-save-btn" onclick="saveLedgerChanges()" class="px-3.5 py-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white text-xs font-bold transition">Save Changes</button>
+            <button type="button" onclick="exportLedgerCSV()" class="px-3.5 py-2 rounded-xl border border-tealbrand-800/30 text-tealbrand-900 hover:bg-cream-200 text-xs font-bold transition">Export CSV</button>
+            <button type="button" onclick="resetLedgerToSheet()" class="px-3.5 py-2 rounded-xl border border-amber-500/40 text-amber-800 hover:bg-amber-50 text-xs font-bold transition">Reset Sheet</button>
+            <button type="button" onclick="lockTreasurerPortal()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">Lock</button>
+          </div>
+        </div>
+
+        <div id="ledger-scroll-wrap" class="overflow-x-auto overflow-y-auto flex-1 relative">
+          <table id="ledger-table" class="border-collapse text-xs table-fixed w-max">
+            <thead id="ledger-thead" class="sticky top-0 z-20 bg-slate-700 text-white"></thead>
+            <tbody id="ledger-tbody"></tbody>
+            <tfoot id="ledger-tfoot" class="bg-sky-100 font-bold text-slate-800"></tfoot>
+          </table>
+        </div>
+
+        <div class="px-5 py-2.5 bg-cream-50 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span>Click any cell to edit. Deleting a member requires <strong>two clicks</strong> (click × then Confirm?).</span>
+          <span id="ledger-save-status" class="font-semibold text-tealbrand-800">All changes saved</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Desktop Dropdown Toggle Logic
+    function toggleDesktopDropdown(name, event) {
+      event.stopPropagation();
+      const targetMenu = document.getElementById(`dropdown-${name}`);
+      const isHidden = targetMenu.classList.contains('hidden');
+
+      closeAllDropdowns();
+
+      if (isHidden) {
+        targetMenu.classList.remove('hidden');
+        const wrapper = targetMenu.closest('.nav-dropdown-wrapper');
+        const btn = wrapper.querySelector('.nav-dropdown-btn');
+        const chevron = wrapper.querySelector('.dropdown-chevron');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.classList.add('bg-cream-200/80');
+        if (chevron) chevron.classList.add('rotate-180');
+      }
+    }
+
+    function closeAllDropdowns() {
+      document.querySelectorAll('.nav-dropdown-menu').forEach(menu => {
+        menu.classList.add('hidden');
+      });
+      document.querySelectorAll('.nav-dropdown-btn').forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.classList.remove('bg-cream-200/80');
+      });
+      document.querySelectorAll('.dropdown-chevron').forEach(chev => {
+        chev.classList.remove('rotate-180');
+      });
+    }
+
+    // Close dropdowns when clicking outside or pressing Escape
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-dropdown-wrapper')) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        closeBylawsModal();
+        closeTreasurerModal();
+      }
+    });
+
+    // Mobile Menu & Accordion Controls
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('mobile-icon-open');
+      const closeIcon = document.getElementById('mobile-icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+    }
+
+    function toggleMobileAccordion(id) {
+      const panel = document.getElementById(id);
+      const chevron = document.getElementById(`chevron-${id}`);
+      panel.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    }
+
+    // Membership Pathway Switcher (Visitors vs. Voting Members)
+    function selectMembershipTab(tab) {
+      const visitorBtn = document.getElementById('tab-btn-visitor');
+      const memberBtn = document.getElementById('tab-btn-member');
+      const visitorPanel = document.getElementById('panel-visitor');
+      const memberPanel = document.getElementById('panel-member');
+
+      if (tab === 'visitor') {
+        visitorPanel.classList.remove('hidden');
+        memberPanel.classList.add('hidden');
+        visitorBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition bg-terracotta-600 text-white shadow-sm';
+        memberBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-tealbrand-900 hover:bg-white/60';
+      } else {
+        memberPanel.classList.remove('hidden');
+        visitorPanel.classList.add('hidden');
+        memberBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition bg-tealbrand-800 text-white shadow-sm';
+        visitorBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-tealbrand-900 hover:bg-white/60';
+      }
+    }
+
+    // Mutual Aid Category Filter
+    function filterAid(category) {
+      document.querySelectorAll('.aid-filter-btn').forEach(btn => {
+        btn.className = 'aid-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-tealbrand-900 border border-cream-300 hover:bg-cream-200/60 transition';
+      });
+      const activeBtn = document.getElementById(`aid-filter-${category}`);
+      if (activeBtn) {
+        activeBtn.className = 'aid-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-tealbrand-800 text-white transition';
+      }
+
+      document.querySelectorAll('.aid-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Prefill Contact Form based on Dropdown Action
+    function prefillInquiry(roleValue) {
+      const select = document.getElementById('inquiry-role');
+      if (select) {
+        select.value = roleValue;
+      }
+    }
+
+    // Contact Form Submission Feedback
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('inquiry-name').value.trim();
+      const roleSelect = document.getElementById('inquiry-role');
+      const roleLabel = roleSelect.options[roleSelect.selectedIndex].text;
+      const feedback = document.getElementById('inquiry-feedback');
+
+      feedback.textContent = `Thank you, ${name}! Your message (${roleLabel}) has been recorded for the Gurmu Abishe Executive Committee. We will follow up ahead of our next bi-monthly gathering.`;
+      feedback.classList.remove('hidden');
+      event.target.reset();
+    }
+
+    // Bylaws Modal Controls
+    function openBylawsModal() {
+      const modal = document.getElementById('bylaws-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBylawsModal() {
+      const modal = document.getElementById('bylaws-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    const TREASURER_PASSWORD = 'Gurmu2026!';
+    const LEDGER_STORAGE_KEY = 'gurmu_abishe_ledger_v1';
+
+    const DEFAULT_LEDGER = {
+      periods: [
+        { label: 'Akasa | 2 months', range: '08–09/25' },
+        { label: 'Dhaba | 4 months', range: '10/25–01/26' },
+        { label: '4 months', range: '02–05/26' },
+        { label: '4 months', range: '06–09/26' }
+      ],
+      additionalHandwrittenP3: 1580,
+      handwrittenTotals: {
+        p: [1240, 3240, 2220, 1800],
+      },
+      rows: [
+        { no: 1, name: 'Akesa Gari', b: '-20', p: ['120','240','0','0'], z: ['Z','Z','',''], bCols: ['60','220','140','60'], hi: ['b','','',''] },
+        { no: 2, name: 'Assefa Kitil', b: '100', p: ['0','120','120','0'], z: ['','Z','Z','-'], bCols: ['60','100','140','60'], hi: ['','','',''] },
+        { no: 3, name: 'Bekana Huluka', b: '100', p: ['0','120','120','0'], z: ['','Z','Z','-'], bCols: ['60','100','140','60'], hi: ['','','',''] },
+        { no: 4, name: 'Dr. Teshome Waggari', b: '60', p: ['0','100','200','0'], z: ['','Z','Z','-'], bCols: ['20','40','160','80'], hi: ['b','','',''] },
+        { no: 5, name: 'Co. Bekele Terfa', b: '40', p: ['100','100','0','120'], z: ['Z','Z','-','Z'], bCols: ['20','40','40','0'], hi: ['b','','',''] },
+        { no: 6, name: 'Dhaba Wayessa', b: '120', p: ['0','0','360','0'], z: ['','','Z','-'], bCols: ['160','240','40','40'], hi: ['b','b','','b'] },
+        { no: 7, name: 'Dr. Desta Yabessa', b: '0', p: ['40','0','200','100'], z: ['Z','','Z','Z'], bCols: ['0','80','40','60'], hi: ['','','',''] },
+        { no: 8, name: 'Dula Regassa', b: '20', p: ['0','140','0','220'], z: ['','Z','-','Z'], bCols: ['60','0','80','60'], hi: ['b','','',''] },
+        { no: 9, name: 'Ewuneta Heda', b: '80', p: ['0','120','240','0'], z: ['','Z','Z','-'], bCols: ['40','80','240','160'], hi: ['','','',''] },
+        { no: 10, name: 'Fekadu Segni', b: '40', p: ['80','100','0','140'], z: ['Z','Z','-','Z'], bCols: ['0','20','60','0'], hi: ['b','','',''] },
+        { no: 11, name: 'Getahun Gadisa', b: '0', p: ['0','140','0','140'], z: ['','C','-','Z'], bCols: ['40','20','60','0'], hi: ['','','',''] },
+        { no: 12, name: 'Kebede Kaba', b: '20', p: ['0','120','140','0'], z: ['','Z','Z','-'], bCols: ['60','20','40','40'], hi: ['b','','','b'] },
+        { no: 13, name: 'Misgana Desa', b: '80', p: ['120','0','0','240'], z: ['Z','','-','Z'], bCols: ['0','80','160','0'], hi: ['','','',''] },
+        { no: 14, name: 'Negari Basha', b: '120', p: ['0','0','0','400'], z: ['','','-','Z'], bCols: ['160','240','320','0'], hi: ['b','','',''] },
+        { no: 15, name: 'Soressa Gobena', b: '160', p: ['0','0','240','160'], z: ['','','Z','Z'], bCols: ['200','280','120','40'], hi: ['b','b','','b'] },
+        { no: 16, name: 'Takele Keru', b: '40', p: ['0','180','0','140'], z: ['','Z','-','Z'], bCols: ['80','20','60','0'], hi: ['b','p','',''] },
+        { no: 17, name: 'Wakwaya Amare', b: '400', p: ['500','0','0','240'], z: ['Z','','-','Z'], bCols: ['60','20','100','60'], hi: ['b','','b',''] },
+        { no: 18, name: 'Qinati Fayissa', b: '100', p: ['0','0','0','180'], z: ['','','-','Z'], bCols: ['60','20','100','0'], hi: ['','','',''] },
+        { no: 19, name: 'Ketema Desissa', b: '80', p: ['0','200','0','160'], z: ['','Z','-','Z'], bCols: ['120','0','80','0'], hi: ['b','','',''] },
+        { no: 20, name: 'Degu Leta', b: '80', p: ['120','200','0','0'], z: ['Z','Z','-','-'], bCols: ['0','120','40','40'], hi: ['b','','','b'] },
+        { no: 21, name: 'Dhugassa Balo', b: '0', p: ['','','',''], z: ['','','',''], bCols: ['','','',''], hi: ['','','',''] },
+        { no: 22, name: 'Amsalu Bultosa', b: '100', p: ['0','120','0','120'], z: ['','Z','-','Z'], bCols: ['60','100','20','60'], hi: ['','','',''] },
+        { no: 23, name: 'Temesgen Garba', b: '0', p: ['0','0','0','0'], z: ['','','-','-'], bCols: ['40','120','200','280'], hi: ['','','','b'] },
+        { no: 24, name: 'Dr. Alemayew Biru', b: '80', p: ['0','0','320','0'], z: ['','','Z','-'], bCols: ['120','200','40','40'], hi: ['b','','','b'] },
+        { no: 25, name: 'Obsa Shone', b: '100', p: ['0','100','140','0'], z: ['','Z','Z','-'], bCols: ['60','80','140','60'], hi: ['','','',''] },
+        { no: 26, name: 'Dereje Yadeta', b: '100', p: ['0','240','0','0'], z: ['','Z','-','-'], bCols: ['60','220','140','60'], hi: ['','','',''] },
+        { no: 27, name: 'Dinqa Kumi', b: '160', p: ['160','140','140','0'], z: ['Z','Z','Z','-'], bCols: ['0','60','120','40'], hi: ['b','','',''] },
+        { no: 28, name: 'Safi Yadeta', b: '120', p: ['0','240','0','0'], z: ['','Z','-','-'], bCols: ['80','240','160','80'], hi: ['','','',''] },
+        { no: 29, name: 'Dr. Gobena Huluka', b: '100', p: ['0','300','0','0'], z: ['','Z','-','-'], bCols: ['60','280','200','120'], hi: ['','','',''] },
+        { no: 30, name: 'Dr. Mari Dhugassa', b: '0', p: ['0','220','0','0'], z: ['','Z','-','-'], bCols: ['40','100','20','60'], hi: ['','','','b'] },
+        { no: 31, name: 'Fikiru Gusu', b: '-20', p: ['0','0','0','0'], z: ['','','-','-'], bCols: ['60','140','220','300'], hi: ['b','','','b'] },
+        { no: 32, name: 'Emiru Gusu', b: '', p: ['','','',''], z: ['','','','20'], bCols: ['','','','0'], hi: ['row','','','z'] }
+      ]
+    };
+
+    function loadLedgerState() {
+      const saved = JSON.parse(localStorage.getItem(LEDGER_STORAGE_KEY));
+      const state = saved ? saved : structuredClone(DEFAULT_LEDGER);
+      if (!state.periods) {
+        state.periods = structuredClone(DEFAULT_LEDGER.periods);
+      }
+      return state;
+    }
+
+    let ledgerState = loadLedgerState();
+    let hasUnsavedChanges = false;
+    let pendingDeleteIndex = null;
+    let pendingDeleteTimer = null;
+
+    // Warn before closing/reloading browser tab if there are unsaved edits
+    window.addEventListener('beforeunload', (e) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    function markUnsaved() {
+      hasUnsavedChanges = true;
+      const status = document.getElementById('ledger-save-status');
+      const saveBtn = document.getElementById('ledger-save-btn');
+      if (status) {
+        status.textContent = 'Unsaved changes — click "Save Changes"';
+        status.className = 'font-semibold text-amber-700';
+      }
+      if (saveBtn) {
+        saveBtn.className = 'px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-sm';
+        saveBtn.textContent = 'Save Changes *';
+      }
+    }
+
+    function saveLedgerChanges() {
+      localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledgerState));
+      hasUnsavedChanges = false;
+      const status = document.getElementById('ledger-save-status');
+      const saveBtn = document.getElementById('ledger-save-btn');
+      if (status) {
+        status.textContent = 'All changes saved';
+        status.className = 'font-semibold text-tealbrand-800';
+      }
+      if (saveBtn) {
+        saveBtn.className = 'px-3.5 py-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white text-xs font-bold transition';
+        saveBtn.textContent = 'Save Changes';
+      }
+      updateLedgerSummaries();
+    }
+
+    function confirmDiscardIfUnsaved() {
+      if (!hasUnsavedChanges) return true;
+      return confirm('You have unsaved changes in the Dues Ledger. Are you sure you want to leave without saving?');
+    }
+
+    function openTreasurerModal() {
+      const modal = document.getElementById('treasurer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('treasurer-error').classList.add('hidden');
+      document.getElementById('treasurer-password-input').value = '';
+    }
+
+    function closeTreasurerModal() {
+      const modal = document.getElementById('treasurer-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (!confirmDiscardIfUnsaved()) return;
+      // Revert in-memory state to last saved snapshot when discarding
+      if (hasUnsavedChanges) {
+        ledgerState = loadLedgerState();
+        hasUnsavedChanges = false;
+      }
+      pendingDeleteIndex = null;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function unlockTreasurerPortal(e) {
+      e.preventDefault();
+      if (document.getElementById('treasurer-password-input').value === TREASURER_PASSWORD) {
+        document.getElementById('treasurer-login-view').classList.add('hidden');
+        const dash = document.getElementById('treasurer-dashboard-view');
+        dash.classList.remove('hidden');
+        dash.classList.add('flex');
+        renderLedger();
+      } else {
+        document.getElementById('treasurer-error').classList.remove('hidden');
+      }
+    }
+
+    function lockTreasurerPortal() {
+      if (!confirmDiscardIfUnsaved()) return;
+      if (hasUnsavedChanges) {
+        ledgerState = loadLedgerState();
+        hasUnsavedChanges = false;
+      }
+      pendingDeleteIndex = null;
+      const dash = document.getElementById('treasurer-dashboard-view');
+      dash.classList.add('hidden');
+      dash.classList.remove('flex');
+      document.getElementById('treasurer-login-view').classList.remove('hidden');
+      document.getElementById('treasurer-password-input').value = '';
+    }
+
+    function resetLedgerToSheet() {
+      if (!confirm('Reset the dues ledger back to the original uploaded sheet?')) return;
+      ledgerState = structuredClone(DEFAULT_LEDGER);
+      pendingDeleteIndex = null;
+      saveLedgerChanges();
+      renderLedger();
+    }
+
+    function esc(v) {
+      return String(v ?? '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function cellInput(val, handler, extraClass = '') {
+      return `<input type="text" value="${esc(val)}" oninput="${handler}" class="w-full min-w-[44px] px-1 py-1 text-center bg-transparent focus:bg-white focus:outline-none focus:ring-1 focus:ring-tealbrand-800 ${extraClass}" />`;
+    }
+
+    let pendingQuarterDeleteIdx = null;
+    let pendingQuarterDeleteTimer = null;
+
+    function renderLedgerHeader() {
+      const thead = document.getElementById('ledger-thead');
+      const topPeriods = ledgerState.periods.map((p, idx) => {
+        const confirming = pendingQuarterDeleteIdx === idx;
+        const canRemove = ledgerState.periods.length > 1;
+        return `
+          <th colspan="3" class="p-1.5 border border-slate-600 text-center w-[210px]">
+            <div class="flex items-center justify-center gap-1.5">
+              <span>${esc(p.label)}</span>
+              ${canRemove ? `
+                <button
+                  type="button"
+                  title="Remove this quarter"
+                  onclick="handleRemoveQuarterClick(${idx})"
+                  class="${confirming ? 'bg-red-600 text-white px-1.5 py-0.5 rounded text-[10px]' : 'text-slate-300 hover:text-white px-1 rounded text-xs'} font-bold transition"
+                >${confirming ? 'Confirm?' : '×'}</button>
+              ` : ''}
+            </div>
+            <div class="font-normal text-slate-200">${esc(p.range)}</div>
+          </th>
+        `;
+      }).join('');
+
+      const subCols = ledgerState.periods.map(() => `
+        <th class="p-1.5 border border-slate-600 w-[70px]">P</th>
+        <th class="p-1.5 border border-slate-600 w-[70px]">Z</th>
+        <th class="p-1.5 border border-slate-600 w-[70px]">B</th>
+      `).join('');
+
+      thead.innerHTML = `
+        <tr>
+          <th rowspan="2" class="p-2 border border-slate-600 text-center w-[52px]">No.</th>
+          <th rowspan="2" class="p-2 border border-slate-600 text-left w-[190px] sticky left-0 bg-slate-700 z-30">Name</th>
+          <th rowspan="2" class="p-2 border border-slate-600 text-center w-[68px]">B</th>
+          ${topPeriods}
+          <th rowspan="2" class="p-2 border border-slate-600 text-center w-[84px]">Del</th>
+        </tr>
+        <tr class="bg-slate-800 text-[11px]">${subCols}</tr>
+      `;
+    }
+
+    function handleRemoveQuarterClick(targetIdx = null) {
+      if (ledgerState.periods.length <= 1) {
+        alert('At least one quarter must remain in the ledger.');
+        return;
+      }
+      const idx = targetIdx === null ? ledgerState.periods.length - 1 : targetIdx;
+
+      if (pendingQuarterDeleteIdx === idx) {
+        clearTimeout(pendingQuarterDeleteTimer);
+        pendingQuarterDeleteIdx = null;
+        ledgerState.periods.splice(idx, 1);
+        ledgerState.handwrittenTotals.p.splice(idx, 1);
+        ledgerState.rows.forEach(r => {
+          r.p.splice(idx, 1);
+          r.z.splice(idx, 1);
+          r.bCols.splice(idx, 1);
+          if (Array.isArray(r.hi)) r.hi.splice(idx, 1);
+        });
+        markUnsaved();
+        renderLedger();
+      } else {
+        clearTimeout(pendingQuarterDeleteTimer);
+        pendingQuarterDeleteIdx = idx;
+        renderLedger();
+        const btn = document.getElementById('remove-quarter-btn');
+        if (btn) {
+          const p = ledgerState.periods[idx];
+          btn.textContent = `Confirm Remove (${p.range || p.label})?`;
+          btn.className = 'px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition';
+        }
+        pendingQuarterDeleteTimer = setTimeout(() => {
+          pendingQuarterDeleteIdx = null;
+          renderLedger();
+          const resetBtn = document.getElementById('remove-quarter-btn');
+          if (resetBtn) {
+            resetBtn.textContent = '- Remove Quarter';
+            resetBtn.className = 'px-3.5 py-2 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 text-xs font-bold transition';
+          }
+        }, 4000);
+      }
+    }
+
+    function renderLedger() {
+      renderLedgerHeader();
+      const tbody = document.getElementById('ledger-tbody');
+      tbody.innerHTML = '';
+      const numPeriods = ledgerState.periods.length;
+
+      ledgerState.rows.forEach((r, i) => {
+        const rowHi = (r.hi && r.hi[0] === 'row') ? 'bg-amber-100/80' : (i % 2 === 0 ? 'bg-white' : 'bg-sky-50/40');
+        const tr = document.createElement('tr');
+        tr.className = `${rowHi} hover:bg-cream-100/70`;
+        let cols = `
+          <td class="border border-slate-200 px-1 text-center text-slate-500">${esc(r.no)}</td>
+          <td class="border border-slate-200 px-1 sticky left-0 z-10 ${rowHi} font-medium text-sky-900">
+            <input type="text" value="${esc(r.name)}" oninput="ledgerState.rows[${i}].name=this.value;markUnsaved()" class="w-full px-1.5 py-1 bg-transparent focus:bg-white focus:outline-none" />
+          </td>
+          <td class="border border-slate-200 text-sky-800 font-semibold">${cellInput(r.b, `ledgerState.rows[${i}].b=this.value;markUnsaved()`)}</td>
+        `;
+        for (let p = 0; p < numPeriods; p++) {
+          const flag = (r.hi && r.hi[p]) ? r.hi[p] : '';
+          const pCls = flag === 'p' ? 'bg-amber-200/80 font-bold' : 'text-sky-800';
+          const zCls = flag === 'z' ? 'bg-amber-200/80 font-bold' : 'text-slate-600';
+          const bCls = flag === 'b' ? 'bg-amber-200/80 font-bold' : 'text-amber-700';
+          cols += `
+            <td class="border border-slate-200 ${pCls}">${cellInput(r.p[p] ?? '', `ledgerState.rows[${i}].p[${p}]=this.value;markUnsaved();updateLedgerSummaries()`)}</td>
+            <td class="border border-slate-200 ${zCls}">${cellInput(r.z[p] ?? '', `ledgerState.rows[${i}].z[${p}]=this.value;markUnsaved()`)}</td>
+            <td class="border border-slate-200 ${bCls}">${cellInput(r.bCols[p] ?? '', `ledgerState.rows[${i}].bCols[${p}]=this.value;markUnsaved()`)}</td>
+          `;
+        }
+
+        const isConfirming = pendingDeleteIndex === i;
+        cols += `
+          <td class="border border-slate-200 text-center px-1">
+            <button type="button" onclick="handleDeleteMemberClick(${i})" class="${isConfirming ? 'bg-red-600 text-white px-2 py-0.5 rounded-lg text-[10px] font-bold hover:bg-red-700' : 'text-red-600 hover:bg-red-50 px-2 py-0.5 rounded-lg font-bold'} transition">
+              ${isConfirming ? 'Confirm?' : '×'}
+            </button>
+          </td>
+        `;
+        tr.innerHTML = cols;
+        tbody.appendChild(tr);
+      });
+
+      renderLedgerFooter();
+      updateLedgerSummaries();
+    }
+
+    function handleDeleteMemberClick(idx) {
+      if (pendingDeleteIndex === idx) {
+        // Second click: actually delete
+        clearTimeout(pendingDeleteTimer);
+        pendingDeleteIndex = null;
+        ledgerState.rows.splice(idx, 1);
+        markUnsaved();
+        renderLedger();
+      } else {
+        // First click: ask for confirmation
+        clearTimeout(pendingDeleteTimer);
+        pendingDeleteIndex = idx;
+        renderLedger();
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteIndex = null;
+          renderLedger();
+        }, 4000);
+      }
+    }
+
+    function renderLedgerFooter() {
+      const tfoot = document.getElementById('ledger-tfoot');
+      const hw = ledgerState.handwrittenTotals.p;
+      const numPeriods = ledgerState.periods.length;
+      const prevCols = Math.max(0, numPeriods - 1) * 3;
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="3" class="border border-slate-300 px-3 py-2 text-left sticky left-0 bg-sky-100 z-10">Handwritten totals</td>
+          ${ledgerState.periods.map((_, p) => `
+            <td colspan="3" class="border border-slate-300">
+              <input type="number" value="${hw[p] ?? 0}" oninput="ledgerState.handwrittenTotals.p[${p}]=Number(this.value)||0;markUnsaved()" class="w-full text-center bg-transparent py-1 font-bold" />
+            </td>
+          `).join('')}
+          <td class="border border-slate-300"></td>
+        </tr>
+        <tr class="bg-amber-100">
+          <td colspan="${3 + prevCols}" class="border border-slate-300 px-3 py-2 text-left sticky left-0 bg-amber-100 z-10">Additional handwritten total (latest)</td>
+          <td colspan="3" class="border border-slate-300">
+            <input type="number" value="${ledgerState.additionalHandwrittenP3 ?? 0}" oninput="ledgerState.additionalHandwrittenP3=Number(this.value)||0;markUnsaved()" class="w-full text-center bg-transparent py-1 font-bold" />
+          </td>
+          <td class="border border-slate-300"></td>
+        </tr>
+        <tr class="bg-sky-200">
+          <td colspan="3" class="border border-slate-300 px-3 py-2 text-left sticky left-0 bg-sky-200 z-10">Calculated P totals</td>
+          ${ledgerState.periods.map((_, p) => `
+            <td colspan="3" id="calc-p${p}" class="border border-slate-300 py-2 text-center">0</td>
+          `).join('')}
+          <td class="border border-slate-300"></td>
+        </tr>
+      `;
+    }
+
+    function updateLedgerSummaries() {
+      const numPeriods = ledgerState.periods.length;
+      const sums = new Array(numPeriods).fill(0);
+      ledgerState.rows.forEach(r => {
+        for (let p = 0; p < numPeriods; p++) {
+          const n = parseFloat(String(r.p[p] ?? '').replace(/[^0-9.-]/g, ''));
+          if (!Number.isNaN(n)) sums[p] += n;
+        }
+      });
+
+      const strip = document.getElementById('ledger-summary-strip');
+      if (strip) {
+        strip.innerHTML = `<div><span class="text-slate-500">Members:</span> <strong class="text-tealbrand-900">${ledgerState.rows.length}</strong></div>` +
+          ledgerState.periods.map((per, p) =>
+            `<div><span class="text-slate-500">${esc(per.range)} P:</span> <strong class="text-tealbrand-800">${sums[p].toLocaleString()}</strong></div>`
+          ).join('');
+      }
+
+      sums.forEach((val, p) => {
+        const calcEl = document.getElementById(`calc-p${p}`);
+        if (calcEl) calcEl.textContent = val.toLocaleString();
+      });
+    }
+
+    function addLedgerMember() {
+      const nextNo = ledgerState.rows.length + 1;
+      const n = ledgerState.periods.length;
+      ledgerState.rows.push({
+        no: nextNo, name: 'New Member', b: '0',
+        p: new Array(n).fill('0'), z: new Array(n).fill(''), bCols: new Array(n).fill('0'), hi: new Array(n).fill('')
+      });
+      markUnsaved();
+      renderLedger();
+    }
+
+    function addLedgerQuarter() {
+      const label = prompt('Enter quarter/period label (e.g., "4 months" or "Q1 | 3 months"):', '4 months');
+      if (label === null) return;
+      const range = prompt('Enter date range (e.g., "10/26–01/27"):', '10/26–01/27');
+      if (range === null) return;
+
+      ledgerState.periods.push({ label: label.trim() || 'New Period', range: range.trim() || '' });
+      ledgerState.handwrittenTotals.p.push(0);
+      ledgerState.rows.forEach(r => {
+        r.p.push('');
+        r.z.push('');
+        r.bCols.push('');
+        if (!r.hi) r.hi = [];
+        r.hi.push('');
+      });
+
+      markUnsaved();
+      renderLedger();
+      
+      const wrap = document.getElementById('ledger-scroll-wrap');
+      if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+    }
+
+    function exportLedgerCSV() {
+      const headers = ['No.','Name','B'];
+      ledgerState.periods.forEach(per => {
+        const prefix = (per.range || per.label).replace(/\s+/g, '_');
+        headers.push(`${prefix}_P`, `${prefix}_Z`, `${prefix}_B`);
+      });
+      const lines = [headers.join(',')];
+      ledgerState.rows.forEach(r => {
+        const row = [r.no, r.name, r.b];
+        for (let p = 0; p < ledgerState.periods.length; p++) {
+          row.push(r.p[p] ?? '', r.z[p] ?? '', r.bCols[p] ?? '');
+        }
+        lines.push(row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gurmu-abishe-dues-ledger.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
