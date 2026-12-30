@@ -1032,19 +1032,20 @@
         </button>
       </div>
 
-      <!-- Password Gate -->
+      <!-- Login Gate (Firebase Auth) -->
       <div id="treasurer-login-view" class="p-8 max-w-md mx-auto w-full text-center space-y-5">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-terracotta-600/10 text-terracotta-600 flex items-center justify-center">
           <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
         <div>
-          <h4 class="font-display font-bold text-lg text-tealbrand-900">Enter Treasurer Password</h4>
-          <p class="text-xs text-slate-500 mt-1">Click "Save Changes" to store edits in this browser. Export CSV anytime for backups.</p>
+          <h4 class="font-display font-bold text-lg text-tealbrand-900">Treasurer Sign In</h4>
+          <p class="text-xs text-slate-500 mt-1">Click "Save Changes" to sync edits to the cloud across all devices. Export CSV anytime for backups.</p>
         </div>
         <form onsubmit="unlockTreasurerPortal(event)" class="space-y-3 text-left">
+          <input id="treasurer-email-input" type="email" required placeholder="Treasurer email" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800" />
           <input id="treasurer-password-input" type="password" required placeholder="Enter password" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-800" />
-          <p id="treasurer-error" class="hidden text-xs font-semibold text-red-600">Incorrect password. Please try again.</p>
-          <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white font-semibold text-sm transition">
+          <p id="treasurer-error" class="hidden text-xs font-semibold text-red-600">Invalid email or password. Please try again.</p>
+          <button type="submit" id="treasurer-login-btn" class="w-full py-3 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white font-semibold text-sm transition">
             Unlock Dues Ledger
           </button>
         </form>
@@ -1080,6 +1081,11 @@
       </div>
     </div>
   </div>
+
+  <!-- Firebase compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
   <!-- INTERACTIVE JAVASCRIPT -->
   <script>
@@ -1233,7 +1239,21 @@
       document.body.style.overflow = '';
     }
 
-    const TREASURER_PASSWORD = 'Gurmu2026!';
+    const firebaseConfig = {
+      apiKey: "AIzaSyAEj6PhfcVDoi-UOVr3GTvnn8CoZHsRKu0",
+      authDomain: "gurmu-abishe-ledger.firebaseapp.com",
+      projectId: "gurmu-abishe-ledger",
+      storageBucket: "gurmu-abishe-ledger.firebasestorage.app",
+      messagingSenderId: "490038580389",
+      appId: "1:490038580389:web:434c1df411698fba30e94c",
+      measurementId: "G-5828L56B23"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const fbAuth = firebase.auth();
+    const fbDb = firebase.firestore();
+    const LEDGER_DOC_REF = fbDb.collection('ledger').doc('current');
+
     const LEDGER_STORAGE_KEY = 'gurmu_abishe_ledger_v1';
 
     const DEFAULT_LEDGER = {
@@ -1319,20 +1339,40 @@
       }
     }
 
-    function saveLedgerChanges() {
-      localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledgerState));
-      hasUnsavedChanges = false;
+    async function saveLedgerChanges() {
       const status = document.getElementById('ledger-save-status');
       const saveBtn = document.getElementById('ledger-save-btn');
-      if (status) {
-        status.textContent = 'All changes saved';
-        status.className = 'font-semibold text-tealbrand-800';
-      }
       if (saveBtn) {
-        saveBtn.className = 'px-3.5 py-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white text-xs font-bold transition';
-        saveBtn.textContent = 'Save Changes';
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
       }
-      updateLedgerSummaries();
+
+      try {
+        await LEDGER_DOC_REF.set({
+          ...ledgerState,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledgerState));
+        hasUnsavedChanges = false;
+
+        if (status) {
+          status.textContent = 'Saved to cloud — synced across all devices';
+          status.className = 'font-semibold text-tealbrand-800';
+        }
+        if (saveBtn) {
+          saveBtn.className = 'px-3.5 py-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white text-xs font-bold transition';
+          saveBtn.textContent = 'Save Changes';
+        }
+        updateLedgerSummaries();
+      } catch (err) {
+        if (status) {
+          status.textContent = 'Save failed — check internet connection';
+          status.className = 'font-semibold text-red-600';
+        }
+        if (saveBtn) saveBtn.textContent = 'Retry Save *';
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
     }
 
     function confirmDiscardIfUnsaved() {
@@ -1364,26 +1404,48 @@
       document.body.style.overflow = '';
     }
 
-    function unlockTreasurerPortal(e) {
+    async function unlockTreasurerPortal(e) {
       e.preventDefault();
-      if (document.getElementById('treasurer-password-input').value === TREASURER_PASSWORD) {
+      const email = document.getElementById('treasurer-email-input').value.trim();
+      const password = document.getElementById('treasurer-password-input').value;
+      const errEl = document.getElementById('treasurer-error');
+      const btn = document.getElementById('treasurer-login-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        await fbAuth.signInWithEmailAndPassword(email, password);
+
+        // Fetch the latest cloud ledger (or seed it on first login)
+        const snap = await LEDGER_DOC_REF.get();
+        if (snap.exists && snap.data()) {
+          ledgerState = snap.data();
+        } else {
+          await LEDGER_DOC_REF.set(ledgerState);
+        }
+
         document.getElementById('treasurer-login-view').classList.add('hidden');
         const dash = document.getElementById('treasurer-dashboard-view');
         dash.classList.remove('hidden');
         dash.classList.add('flex');
+        hasUnsavedChanges = false;
         renderLedger();
-      } else {
-        document.getElementById('treasurer-error').classList.remove('hidden');
+      } catch (err) {
+        errEl.textContent = err.message || 'Invalid email or password.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Dues Ledger';
       }
     }
 
-    function lockTreasurerPortal() {
+    async function lockTreasurerPortal() {
       if (!confirmDiscardIfUnsaved()) return;
-      if (hasUnsavedChanges) {
-        ledgerState = loadLedgerState();
-        hasUnsavedChanges = false;
-      }
+      hasUnsavedChanges = false;
       pendingDeleteIndex = null;
+      await fbAuth.signOut();
       const dash = document.getElementById('treasurer-dashboard-view');
       dash.classList.add('hidden');
       dash.classList.remove('flex');
