@@ -406,7 +406,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            Gurmu Abishe Non-Profit Inc. is a non-political social and cultural association dedicated to fostering friendship, goodwill, and dependable support in good times and hard times-both abroad and back home.
+            Gurmu Abishe Non-Profit Inc. is a non-political social and cultural association dedicated to fostering friendship, goodwill, and dependable support in good times and hard times—both abroad and back home.
           </p>
 
           <!-- Dual CTA Buttons + Quick Role Switcher -->
@@ -523,7 +523,7 @@
           </div>
           <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Mutual Care in Good &amp; Bad Times</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Standing together as one family-celebrating marriages, births, and university graduations, while providing financial, meal, and shift support during bereavement or prolonged illness.
+            Standing together as one family—celebrating marriages, births, and university graduations, while providing financial, meal, and shift support during bereavement or prolonged illness.
           </p>
         </div>
 
@@ -554,7 +554,7 @@
             Founded in July 2004, <strong>Gurmu Abishe Non-Profit Inc.</strong> was created as a non-political, member-driven association where households come together in friendship, cultural pride, and shared accountability.
           </p>
           <p class="text-slate-600 leading-relaxed">
-            Unlike informal social clubs, our organization operates on clear, transparent bylaws refined over two decades-ensuring that 100% of collected member dues go directly into the Gurmu Abishe coffers to sustain our community and self-help programs.
+            Unlike informal social clubs, our organization operates on clear, transparent bylaws refined over two decades—ensuring that 100% of collected member dues go directly into the Gurmu Abishe coffers to sustain our community and self-help programs.
           </p>
 
           <div class="grid sm:grid-cols-2 gap-4 pt-2">
@@ -796,7 +796,7 @@
             </div>
             <h3 class="font-display font-bold text-xl text-tealbrand-900 mb-2">Bereavement Financial Relief</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              <strong>$3,000</strong> upon the passing of a member (husband or wife), or <strong>$1,500</strong> for an immediate family member living at home-plus a minimum $200 member-wide solidarity contribution.
+              <strong>$3,000</strong> upon the passing of a member (husband or wife), or <strong>$1,500</strong> for an immediate family member living at home—plus a minimum $200 member-wide solidarity contribution.
             </p>
           </div>
           <p class="text-xs text-slate-400 mt-5 pt-3 border-t border-cream-100">Combined fund &amp; member solidarity</p>
@@ -847,7 +847,7 @@
             Connect With Gurmu Abishe
           </h2>
           <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-            Between our bi-monthly gatherings, members stay connected through our official group email network-sharing community updates, cultural announcements, and mutual support notices.
+            Between our bi-monthly gatherings, members stay connected through our official group email network—sharing community updates, cultural announcements, and mutual support notices.
           </p>
 
           <div class="space-y-4">
@@ -1390,16 +1390,29 @@
       document.getElementById('treasurer-password-input').value = '';
     }
 
-    function closeTreasurerModal() {
+    async function closeTreasurerModal() {
       const modal = document.getElementById('treasurer-modal');
       if (!modal || modal.classList.contains('hidden')) return;
-      if (!confirmDiscardIfUnsaved()) return;
-      // Revert in-memory state to last saved snapshot when discarding
-      if (hasUnsavedChanges) {
-        ledgerState = loadLedgerState();
-        hasUnsavedChanges = false;
+
+      const dashboardView = document.getElementById('treasurer-dashboard-view');
+      const isLoggedIn = dashboardView && !dashboardView.classList.contains('hidden');
+
+      if (isLoggedIn && typeof lockTreasurerPortal === 'function') {
+        const locked = await lockTreasurerPortal();
+        // If lockTreasurerPortal returns false (e.g., user cancelled discard), keep modal open
+        if (locked === false) return;
+      } else {
+        // Login-screen close path: still guard against any in-memory unsaved edits
+        if (typeof confirmDiscardIfUnsaved === 'function' && !confirmDiscardIfUnsaved()) return;
+        if (typeof hasUnsavedChanges !== 'undefined' && hasUnsavedChanges) {
+          ledgerState = loadLedgerState();
+          hasUnsavedChanges = false;
+        }
+        if (typeof pendingDeleteIndex !== 'undefined') {
+          pendingDeleteIndex = null;
+        }
       }
-      pendingDeleteIndex = null;
+
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -1443,15 +1456,39 @@
     }
 
     async function lockTreasurerPortal() {
-      if (!confirmDiscardIfUnsaved()) return;
-      hasUnsavedChanges = false;
-      pendingDeleteIndex = null;
-      await fbAuth.signOut();
+      if (typeof confirmDiscardIfUnsaved === 'function' && !confirmDiscardIfUnsaved()) {
+        return false;
+      }
+      if (typeof hasUnsavedChanges !== 'undefined' && hasUnsavedChanges) {
+        if (typeof loadLedgerState === 'function') {
+          ledgerState = loadLedgerState();
+        }
+        hasUnsavedChanges = false;
+      }
+      if (typeof pendingDeleteIndex !== 'undefined') {
+        pendingDeleteIndex = null;
+      }
+      try {
+        if (typeof fbAuth !== 'undefined' && fbAuth) {
+          await fbAuth.signOut();
+        }
+      } catch (err) {
+        console.error('Firebase signOut failed:', err);
+      }
       const dash = document.getElementById('treasurer-dashboard-view');
-      dash.classList.add('hidden');
-      dash.classList.remove('flex');
-      document.getElementById('treasurer-login-view').classList.remove('hidden');
-      document.getElementById('treasurer-password-input').value = '';
+      if (dash) {
+        dash.classList.add('hidden');
+        dash.classList.remove('flex');
+      }
+      const loginView = document.getElementById('treasurer-login-view');
+      if (loginView) {
+        loginView.classList.remove('hidden');
+      }
+      const passwordInput = document.getElementById('treasurer-password-input');
+      if (passwordInput) {
+        passwordInput.value = '';
+      }
+      return true;
     }
 
     function resetLedgerToSheet() {
