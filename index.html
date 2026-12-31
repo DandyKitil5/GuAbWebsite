@@ -1062,7 +1062,6 @@
             <button type="button" id="remove-quarter-btn" onclick="handleRemoveQuarterClick()" class="px-3.5 py-2 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 text-xs font-bold transition">- Remove Quarter</button>
             <button type="button" id="ledger-save-btn" onclick="saveLedgerChanges()" class="px-3.5 py-2 rounded-xl bg-tealbrand-800 hover:bg-tealbrand-900 text-white text-xs font-bold transition">Save Changes</button>
             <button type="button" onclick="exportLedgerCSV()" class="px-3.5 py-2 rounded-xl border border-tealbrand-800/30 text-tealbrand-900 hover:bg-cream-200 text-xs font-bold transition">Export CSV</button>
-            <button type="button" onclick="resetLedgerToSheet()" class="px-3.5 py-2 rounded-xl border border-amber-500/40 text-amber-800 hover:bg-amber-50 text-xs font-bold transition">Reset Sheet</button>
             <button type="button" onclick="lockTreasurerPortal()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">Lock</button>
           </div>
         </div>
@@ -1489,14 +1488,6 @@
         passwordInput.value = '';
       }
       return true;
-    }
-
-    function resetLedgerToSheet() {
-      if (!confirm('Reset the dues ledger back to the original uploaded sheet?')) return;
-      ledgerState = structuredClone(DEFAULT_LEDGER);
-      pendingDeleteIndex = null;
-      saveLedgerChanges();
-      renderLedger();
     }
 
     function esc(v) {
